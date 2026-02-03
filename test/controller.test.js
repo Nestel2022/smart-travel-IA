@@ -35,7 +35,9 @@ test("getRecommendations returns 400 when city missing", async () => {
   const res = createRes();
   await getRecommendations(req, res);
   assert.equal(res.statusCode, 400);
-  assert.deepEqual(res.payload, { error: "city y address son obligatorios" });
+  assert.deepEqual(res.payload, {
+    error: "city y address son obligatorios, salvo que se envíen coordinates válidas"
+  });
 });
 
 test("getRecommendations returns 400 when address missing", async () => {
@@ -43,7 +45,9 @@ test("getRecommendations returns 400 when address missing", async () => {
   const res = createRes();
   await getRecommendations(req, res);
   assert.equal(res.statusCode, 400);
-  assert.deepEqual(res.payload, { error: "city y address son obligatorios" });
+  assert.deepEqual(res.payload, {
+    error: "city y address son obligatorios, salvo que se envíen coordinates válidas"
+  });
 });
 
 test("getRecommendations returns 400 when body missing", async () => {
@@ -51,7 +55,23 @@ test("getRecommendations returns 400 when body missing", async () => {
   const res = createRes();
   await getRecommendations(req, res);
   assert.equal(res.statusCode, 400);
-  assert.deepEqual(res.payload, { error: "city y address son obligatorios" });
+  assert.deepEqual(res.payload, {
+    error: "city y address son obligatorios, salvo que se envíen coordinates válidas"
+  });
+});
+
+test("getRecommendations accepts coordinates without city/address", async () => {
+  const restore = mockModelWithText(JSON.stringify({ places: [] }));
+  const req = { body: { coordinates: { latitude: 40.4168, longitude: -3.7038 } } };
+  const res = createRes();
+
+  try {
+    await getRecommendations(req, res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.payload.places, []);
+  } finally {
+    restore();
+  }
 });
 
 test("getRecommendations returns 502 when AI returns invalid JSON", async () => {

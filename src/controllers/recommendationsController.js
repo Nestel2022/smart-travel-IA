@@ -15,16 +15,27 @@ import { searchPlaceByText, normalizePlace } from "../utils/googlePlaces.js";
  */
 export async function getRecommendations(req, res) {
   try {
-    const { hotelName, city, address, preferences, radiusKm, language } = req.body || {};
+    const { hotelName, city, address, preferences, radiusKm, language, coordinates } = req.body || {};
+    const latitude = coordinates?.latitude;
+    const longitude = coordinates?.longitude;
+    const hasCoordinates = Number.isFinite(latitude) && Number.isFinite(longitude);
 
-    if (!city || !address) {
+    if ((!city || !address) && !hasCoordinates) {
       return res.status(400).json({
-        error: "city y address son obligatorios"
+        error: "city y address son obligatorios, salvo que se envíen coordinates válidas"
       });
     }
 
     const model = genAI.getGenerativeModel({ model: MODEL_NAME });
-    const prompt = buildPrompt({ hotelName, city, address, preferences, radiusKm, language });
+    const prompt = buildPrompt({
+      hotelName,
+      city,
+      address,
+      preferences,
+      radiusKm,
+      language,
+      coordinates: hasCoordinates ? { latitude, longitude } : undefined
+    });
     const result = await model.generateContent(prompt);
     const text = result?.response?.text();
 

@@ -41,6 +41,16 @@ test("buildPrompt includes hotel name and custom prefs", () => {
   assert.match(prompt, /Idioma de salida: en/);
 });
 
+test("buildPrompt includes coordinates when provided", () => {
+  const prompt = buildPrompt({
+    coordinates: { latitude: 40.4168, longitude: -3.7038 }
+  });
+
+  assert.match(prompt, /Coordenadas: 40.4168, -3.7038/);
+  assert.match(prompt, /Ciudad: no especificado/);
+  assert.match(prompt, /Dirección\/ubicación: no especificado/);
+});
+
 test("extractJson returns object when embedded", () => {
   const text = "respuesta: {\"ok\": true}";
   const data = extractJson(text);

@@ -23,6 +23,10 @@ API en Node/Express que genera lugares de interés cercanos con Gemini y añade 
   "hotelName": "Hotel Riu Plaza España",
   "city": "Madrid",
   "address": "C/ Gran Vía 84, Madrid, España",
+  "coordinates": {
+    "latitude": 40.4168,
+    "longitude": -3.7038
+  },
   "preferences": ["museos", "cafés", "arquitectura"],
   "radiusKm": 2,
   "language": "es"
@@ -52,7 +56,7 @@ API en Node/Express que genera lugares de interés cercanos con Gemini y añade 
 ```
 
 ## Notas
-- `city` y `address` son obligatorios.
+- `city` y `address` son obligatorios salvo que se envíe `coordinates`.
 - `hotelName` es opcional.
 - Las imágenes y datos (categoría, dirección, coordenadas) se obtienen de Google Places cuando es posible.
 - Si no se configura `GOOGLE_PLACES_API_KEY`, los campos de imágenes/datos pueden venir vacíos.

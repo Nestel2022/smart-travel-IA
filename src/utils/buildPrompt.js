@@ -12,19 +12,34 @@
  * @param {(string[]|string)} [params.preferences]
  * @param {number} [params.radiusKm]
  * @param {string} [params.language]
+ * @param {{ latitude: number, longitude: number }} [params.coordinates]
  * @returns {string}
  */
-export function buildPrompt({ hotelName, city, address, preferences, radiusKm, language }) {
+export function buildPrompt({
+  hotelName,
+  city,
+  address,
+  preferences,
+  radiusKm,
+  language,
+  coordinates
+}) {
   const prefText = Array.isArray(preferences) ? preferences.join(", ") : preferences || "";
   const radius = radiusKm || 2;
   const lang = language || "es";
   const hotelLine = hotelName ? `Hotel: ${hotelName}` : "Hotel: no especificado";
+  const cityLine = city ? `Ciudad: ${city}` : "Ciudad: no especificado";
+  const addressLine = address ? `Dirección/ubicación: ${address}` : "Dirección/ubicación: no especificado";
+  const coordinatesLine = coordinates
+    ? `Coordenadas: ${coordinates.latitude}, ${coordinates.longitude}`
+    : "";
 
   return `Eres un recomendador turístico. Genera lugares de interés cercanos a un hotel.
 
 ${hotelLine}
-Ciudad: ${city}
-Dirección/ubicación: ${address}
+${cityLine}
+${addressLine}
+${coordinatesLine}
 Radio máximo: ${radius} km
 Preferencias: ${prefText || "sin preferencias"}
 Idioma de salida: ${lang}
