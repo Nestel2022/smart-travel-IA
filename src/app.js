@@ -1,5 +1,5 @@
 /**
- * Punto de entrada de la aplicación.
+ * Configuracion de la aplicacion.
  * @module app
  */
 import express from "express";
@@ -17,7 +17,4 @@ app.get("/health", (req, res) => {
   res.json({ ok: true });
 });
 
-const port = Number(process.env.PORT || 3000);
-app.listen(port, () => {
-  console.log(`API listening on http://localhost:${port}`);
-});
+export default app;

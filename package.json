@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node src/app.js",
-    "start": "node src/app.js",
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
     "test": "node --test",
     "docs": "jsdoc -c jsdoc.json",
     "test:coverage": "c8 -r text -r html node --test"
